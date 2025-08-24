@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - TripGenie{% endblock %}
+
+{% block content %}
+<div class="container mt-5 pt-4">
+    <!-- Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show mb-4" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Welcome Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="bg-primary text-white rounded-3 p-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="h2 mb-2">Welcome back, {{ user.first_name|default:user.username }}!</h1>
+                        <p class="mb-0 opacity-75">Ready to plan your next adventure?</p>
+                    </div>
+                    <div class="text-end">
+                        <a href="{% url 'accounts:ai_trip_planner' %}" class="btn btn-light btn-lg mb-2 d-block">
+                            <i class="fas fa-robot me-2"></i>Ask AI to Plan My Trip
+                        </a>
+                        <div class="d-none d-md-block">
+                            <i class="fas fa-globe fa-3x opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="text-primary mb-2">
+                        <i class="fas fa-map-marked-alt fa-2x"></i>
+                    </div>
+                    <h3 class="h4 fw-bold">{{ user_stats.trips_planned }}</h3>
+                    <p class="text-muted mb-0">Trips Planned</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="text-success mb-2">
+                        <i class="fas fa-map-marker-alt fa-2x"></i>
+                    </div>
+                    <h3 class="h4 fw-bold">{{ user_stats.destinations_visited }}</h3>
+                    <p class="text-muted mb-0">Destinations Visited</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="text-warning mb-2">
+                        <i class="fas fa-heart fa-2x"></i>
+                    </div>
+                    <h3 class="h4 fw-bold">{{ user_stats.favorite_destinations }}</h3>
+                    <p class="text-muted mb-0">Favorite Places</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="text-info mb-2">
+                        <i class="fas fa-dollar-sign fa-2x"></i>
+                    </div>
+                    <h3 class="h4 fw-bold">${{ user_stats.total_savings }}</h3>
+                    <p class="text-muted mb-0">Total Savings</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Recent Activities -->
+        <div class="col-lg-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-header bg-white border-0 pb-0">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-clock me-2 text-primary"></i>Recent Activities
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% for activity in recent_activities %}
+                    <div class="d-flex align-items-center mb-3 {% if not forloop.last %}border-bottom pb-3{% endif %}">
+                        <div class="flex-shrink-0">
+                            <div class="bg-light rounded-circle p-2">
+                                <i class="fas fa-check text-success"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h6 class="mb-1">{{ activity.action }}</h6>
+                            <p class="text-muted mb-1">{{ activity.item }}</p>
+                            <small class="text-muted">{{ activity.date }}</small>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    <div class="text-center mt-3">
+                        <a href="#" class="btn btn-outline-primary btn-sm">View All Activities</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommended Destinations -->
+        <div class="col-lg-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-header bg-white border-0 pb-0">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-star me-2 text-warning"></i>Recommended for You
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% for destination in recommended_destinations %}
+                    <div class="d-flex align-items-center mb-3 {% if not forloop.last %}border-bottom pb-3{% endif %}">
+                        <div class="flex-shrink-0">
+                            <div class="bg-light rounded p-2" style="width: 60px; height: 60px;">
+                                <i class="fas fa-image text-muted"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h6 class="mb-1">{{ destination.name }}</h6>
+                            <p class="text-muted mb-1 small">{{ destination.description }}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-primary">{{ destination.price }}</span>
+                                <div class="text-warning small">
+                                    {% for i in "12345" %}
+                                        {% if forloop.counter <= destination.rating|floatformat:0|add:0 %}
+                                            <i class="fas fa-star"></i>
+                                        {% else %}
+                                            <i class="far fa-star"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    <div class="text-center mt-3">
+                        <a href="{% url 'travel:destinations' %}" class="btn btn-outline-primary btn-sm">
+                            Explore All Destinations
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-bolt me-2 text-primary"></i>Quick Actions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <a href="{% url 'travel:destinations' %}" class="btn btn-outline-primary w-100 py-3">
+                                <i class="fas fa-search fa-2x mb-2 d-block"></i>
+                                Explore Destinations
+                            </a>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <a href="{% url 'accounts:my_destinations' %}" class="btn btn-outline-success w-100 py-3">
+                                <i class="fas fa-heart fa-2x mb-2 d-block"></i>
+                                My Destinations
+                            </a>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <a href="{% url 'accounts:profile' %}" class="btn btn-outline-info w-100 py-3">
+                                <i class="fas fa-user fa-2x mb-2 d-block"></i>
+                                My Profile
+                            </a>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <a href="{% url 'travel:contact' %}" class="btn btn-outline-warning w-100 py-3">
+                                <i class="fas fa-headset fa-2x mb-2 d-block"></i>
+                                Get Support
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

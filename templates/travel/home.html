@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}TripGenie - AI-Powered Travel Planning{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-overlay">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold text-white mb-4 animate__animated animate__fadeInUp">
+                        Your AI Travel Genie Awaits
+                    </h1>
+                    <p class="lead text-white mb-4 animate__animated animate__fadeInUp animate__delay-1s">
+                        Make a wish and let our AI genie create magical, personalized travel experiences tailored just for you. Your perfect trip is just one click away.
+                    </p>
+                    <div class="animate__animated animate__fadeInUp animate__delay-2s">
+                        <a href="{% url 'travel:destinations' %}" class="btn btn-primary btn-lg me-3">
+                            <i class="fas fa-magic me-2"></i>Explore Destinations
+                        </a>
+                        <a href="{% url 'accounts:ai_trip_planner' %}" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-robot me-2"></i>AI Trip Planner
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="display-5 fw-bold mb-3">Why Choose TripGenie?</h2>
+                <p class="lead text-muted">Experience the magic of AI-powered travel planning that understands your dreams</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm hover-card">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3">
+                            <i class="fas fa-robot fa-2x"></i>
+                        </div>
+                        <h5 class="card-title">AI-Powered Planning</h5>
+                        <p class="card-text text-muted">Our intelligent genie analyzes your preferences to create personalized itineraries that match your dreams perfectly.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm hover-card">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3">
+                            <i class="fas fa-magic fa-2x"></i>
+                        </div>
+                        <h5 class="card-title">Instant Magic</h5>
+                        <p class="card-text text-muted">Get customized travel plans in seconds. Just tell our genie your wishes and watch the magic happen.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm hover-card">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3">
+                            <i class="fas fa-brain fa-2x"></i>
+                        </div>
+                        <h5 class="card-title">Smart Recommendations</h5>
+                        <p class="card-text text-muted">Our AI learns from your preferences to suggest destinations and experiences you'll love, getting smarter with every wish.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Destinations Preview -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="display-5 fw-bold mb-3">Popular Destinations</h2>
+                <p class="lead text-muted">Explore our most sought-after travel destinations</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="destination-card">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-img-overlay-wrapper">
+                            <img src="https://images.unsplash.com/photo-1517154421773-0529f29ea451?w=800&h=600&fit=crop&auto=format&q=80" class="card-img-top" alt="South Korea" loading="lazy">
+                            <div class="card-img-overlay d-flex align-items-end p-0">
+                                <div class="w-100 bg-gradient-dark p-3">
+                                    <h5 class="card-title text-white mb-1">South Korea</h5>
+                                    <p class="card-text text-white-50 mb-0">From $1,199</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="destination-card">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-img-overlay-wrapper">
+                            <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800&h=600&fit=crop&auto=format&q=80" class="card-img-top" alt="Tokyo" loading="lazy">
+                            <div class="card-img-overlay d-flex align-items-end p-0">
+                                <div class="w-100 bg-gradient-dark p-3">
+                                    <h5 class="card-title text-white mb-1">Tokyo</h5>
+                                    <p class="card-text text-white-50 mb-0">From $1,499</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="destination-card">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-img-overlay-wrapper">
+                            <img src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?w=800&h=600&fit=crop&auto=format&q=80" class="card-img-top" alt="Bali" loading="lazy">
+                            <div class="card-img-overlay d-flex align-items-end p-0">
+                                <div class="w-100 bg-gradient-dark p-3">
+                                    <h5 class="card-title text-white mb-1">Bali</h5>
+                                    <p class="card-text text-white-50 mb-0">From $899</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="destination-card">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-img-overlay-wrapper">
+                            <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800&h=600&fit=crop&auto=format&q=80" class="card-img-top" alt="New York" loading="lazy">
+                            <div class="card-img-overlay d-flex align-items-end p-0">
+                                <div class="w-100 bg-gradient-dark p-3">
+                                    <h5 class="card-title text-white mb-1">New York</h5>
+                                    <p class="card-text text-white-50 mb-0">From $1,199</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-5">
+            <a href="{% url 'travel:destinations' %}" class="btn btn-primary btn-lg">
+                <i class="fas fa-eye me-2"></i>View All Destinations
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h3 class="fw-bold mb-3">Stay Updated with Travel Deals</h3>
+                <p class="mb-0">Subscribe to our newsletter and get exclusive travel offers and destination guides.</p>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-2">
+                    <div class="col-8">
+                        <input type="email" class="form-control form-control-lg" placeholder="Enter your email">
+                    </div>
+                    <div class="col-4">
+                        <button class="btn btn-light btn-lg w-100" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

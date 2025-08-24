@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - TripGenie{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-4 fw-bold mb-3">About TripGenie</h1>
+                <p class="lead">Your AI-powered travel companion creating magical journeys around the world</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Story Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="display-5 fw-bold mb-4">Our Story</h2>
+                <p class="lead mb-4">Founded in 2025, TripGenie was born from a passion for exploration and the revolutionary power of AI to make travel planning effortless and magical.</p>
+                <p class="mb-4">We believe that travel is not just about visiting new places—it's about creating memories, experiencing different cultures, and discovering yourself along the way. Our AI genie works tirelessly to understand your preferences and craft personalized itineraries that turn your travel dreams into reality.</p>
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="text-center">
+                            <h3 class="text-primary fw-bold">500+</h3>
+                            <p class="text-muted mb-0">Destinations</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="text-center">
+                            <h3 class="text-primary fw-bold">10,000+</h3>
+                            <p class="text-muted mb-0">Happy Travelers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&h=400&fit=crop" 
+                     class="img-fluid rounded shadow" alt="Travel landscape">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Mission Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-5 fw-bold mb-4">Our Mission</h2>
+                <p class="lead text-muted mb-5">To harness the power of AI to inspire and empower people to explore the world, one personalized trip at a time.</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="mission-icon bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3">
+                        <i class="fas fa-heart fa-2x"></i>
+                    </div>
+                    <h5 class="fw-bold mb-3">AI-Powered Planning</h5>
+                    <p class="text-muted">Our advanced AI genie learns your preferences and crafts personalized itineraries with magical precision.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="mission-icon bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3">
+                        <i class="fas fa-shield-alt fa-2x"></i>
+                    </div>
+                    <h5 class="fw-bold mb-3">Trust & Safety</h5>
+                    <p class="text-muted">Your safety and peace of mind are our top priorities. We partner with trusted providers worldwide.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="mission-icon bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3">
+                        <i class="fas fa-lightbulb fa-2x"></i>
+                    </div>
+                    <h5 class="fw-bold mb-3">Smart Innovation</h5>
+                    <p class="text-muted">We continuously evolve our AI technology to provide you with the most intelligent and intuitive travel planning experience.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Values Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="display-5 fw-bold mb-3">Our Values</h2>
+                <p class="lead">The principles that guide everything we do</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="text-center">
+                    <i class="fas fa-compass fa-3x mb-3"></i>
+                    <h5 class="fw-bold mb-2">Adventure</h5>
+                    <p class="mb-0">We believe every journey should be an adventure filled with discovery and wonder.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="text-center">
+                    <i class="fas fa-users fa-3x mb-3"></i>
+                    <h5 class="fw-bold mb-2">Community</h5>
+                    <p class="mb-0">Building connections between travelers and local communities around the world.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="text-center">
+                    <i class="fas fa-leaf fa-3x mb-3"></i>
+                    <h5 class="fw-bold mb-2">Sustainability</h5>
+                    <p class="mb-0">Promoting responsible travel that protects our planet for future generations.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="text-center">
+                    <i class="fas fa-star fa-3x mb-3"></i>
+                    <h5 class="fw-bold mb-2">Excellence</h5>
+                    <p class="mb-0">Striving for perfection in every aspect of your travel experience.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.mission-icon {
+    width: 80px;
+    height: 80px;
+}
+</style>
+{% endblock %}

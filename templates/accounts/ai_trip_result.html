@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block title %}Your AI Trip Plan - Travel Planner{% endblock %}
+
+{% block content %}
+<div class="container mt-5 pt-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="bg-success text-white rounded-3 p-4">
+                <div class="text-center">
+                    <h1 class="display-5 fw-bold mb-3">
+                        <i class="fas fa-check-circle me-3"></i>Your AI-Generated Trip Plan
+                    </h1>
+                    <p class="lead mb-0">Here's your personalized travel itinerary!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trip Summary -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h3 class="fw-bold mb-3">
+                        <i class="fas fa-map-marked-alt me-2 text-primary"></i>Trip Summary
+                    </h3>
+                    <div class="row">
+                        <div class="col-md-2">
+                            <strong>Destination:</strong><br>
+                            <span class="text-primary">{{ trip_data.destination }}</span>
+                        </div>
+                        <div class="col-md-2">
+                            <strong>Duration:</strong><br>
+                            {{ trip_data.days }}
+                        </div>
+                        <div class="col-md-2">
+                            <strong>Budget:</strong><br>
+                            {{ trip_data.budget|title }}
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Transportation:</strong><br>
+                            {{ trip_data.transportation|title }}
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Travel Style:</strong><br>
+                            {{ trip_data.travel_style|title }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Generated Plan -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h3 class="fw-bold mb-4">
+                        <i class="fas fa-robot me-2 text-primary"></i>AI-Generated Itinerary
+                    </h3>
+                    
+                    <div class="ai-content">
+                        {{ ai_response|safe }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="row mt-4 mb-5">
+        <div class="col-12 text-center">
+            <a href="{% url 'accounts:ai_trip_planner' %}" class="btn btn-primary btn-lg me-3">
+                <i class="fas fa-magic me-2"></i>Generate Another Plan
+            </a>
+            <a href="{% url 'accounts:dashboard' %}" class="btn btn-outline-primary btn-lg">
+                <i class="fas fa-tachometer-alt me-2"></i>Back to Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+.ai-content {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.ai-content h1, .ai-content h2, .ai-content h3 {
+    color: #0d6efd;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.ai-content h1:first-child, .ai-content h2:first-child, .ai-content h3:first-child {
+    margin-top: 0;
+}
+
+.ai-content ul, .ai-content ol {
+    margin-bottom: 1.5rem;
+}
+
+.ai-content li {
+    margin-bottom: 0.5rem;
+}
+
+.ai-content strong {
+    color: #212529;
+}
+
+.ai-content p {
+    margin-bottom: 1rem;
+}
+</style>
+{% endblock %}

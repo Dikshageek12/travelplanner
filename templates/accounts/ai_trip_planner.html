@@ -1,0 +1,219 @@
+{% extends 'base.html' %}
+
+{% block title %}AI Trip Planner - TripGenie{% endblock %}
+
+{% block content %}
+<div class="container mt-5 pt-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="bg-gradient text-white rounded-3 p-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="text-center">
+                    <h1 class="display-5 fw-bold mb-3">
+                        <i class="fas fa-robot me-3"></i>AI Trip Planner
+                    </h1>
+                    <p class="lead mb-0">Let our AI create the perfect travel itinerary just for you!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show mb-4" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="row">
+        <!-- Trip Planning Form -->
+        <div class="col-lg-8 mx-auto">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-5">
+                    <h3 class="fw-bold mb-4 text-center">Tell us about your dream trip</h3>
+                    
+                    <form method="post" id="ai-trip-form">
+                        {% csrf_token %}
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label for="destination" class="form-label fw-semibold">
+                                    <i class="fas fa-map-marker-alt me-2 text-primary"></i>Destination
+                                </label>
+                                <input type="text" class="form-control form-control-lg" id="destination" name="destination" 
+                                       placeholder="e.g., Paris, Tokyo, or anywhere in Europe" required>
+                                <small class="text-muted">Where would you like to go?</small>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="days" class="form-label fw-semibold">
+                                    <i class="fas fa-calendar-days me-2 text-primary"></i>Duration (Days)
+                                </label>
+                                <select class="form-select form-select-lg" id="days" name="days" required>
+                                    <option value="">Select duration</option>
+                                    <option value="1-2">1-2 days</option>
+                                    <option value="3-5">3-5 days</option>
+                                    <option value="6-10">6-10 days</option>
+                                    <option value="11-14">11-14 days</option>
+                                    <option value="15+">15+ days</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label for="budget" class="form-label fw-semibold">
+                                    <i class="fas fa-dollar-sign me-2 text-primary"></i>Budget Range
+                                </label>
+                                <select class="form-select form-select-lg" id="budget" name="budget" required>
+                                    <option value="">Select budget</option>
+                                    <option value="budget">Budget ($500-1000)</option>
+                                    <option value="mid-range">Mid-range ($1000-2500)</option>
+                                    <option value="luxury">Luxury ($2500-5000)</option>
+                                    <option value="ultra-luxury">Ultra Luxury ($5000+)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="transportation" class="form-label fw-semibold">
+                                    <i class="fas fa-plane me-2 text-primary"></i>Preferred Transportation
+                                </label>
+                                <select class="form-select form-select-lg" id="transportation" name="transportation" required>
+                                    <option value="">Select transportation</option>
+                                    <option value="flight">Flight</option>
+                                    <option value="train">Train</option>
+                                    <option value="car">Car/Road Trip</option>
+                                    <option value="bus">Bus</option>
+                                    <option value="mixed">Mixed (Flight + Local transport)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label for="travel_style" class="form-label fw-semibold">
+                                    <i class="fas fa-user-friends me-2 text-primary"></i>Travel Style
+                                </label>
+                                <select class="form-select form-select-lg" id="travel_style" name="travel_style" required>
+                                    <option value="">Select style</option>
+                                    <option value="solo">Solo Adventure</option>
+                                    <option value="couple">Romantic Getaway</option>
+                                    <option value="family">Family Vacation</option>
+                                    <option value="friends">Friends Trip</option>
+                                    <option value="business">Business + Leisure</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="accommodation" class="form-label fw-semibold">
+                                    <i class="fas fa-bed me-2 text-primary"></i>Accommodation Type
+                                </label>
+                                <select class="form-select form-select-lg" id="accommodation" name="accommodation" required>
+                                    <option value="">Select accommodation</option>
+                                    <option value="hotel">Hotel</option>
+                                    <option value="resort">Resort</option>
+                                    <option value="apartment">Apartment/Airbnb</option>
+                                    <option value="hostel">Hostel</option>
+                                    <option value="boutique">Boutique Hotel</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="interests" class="form-label fw-semibold">
+                                <i class="fas fa-heart me-2 text-primary"></i>Interests & Activities
+                            </label>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" name="interests" value="culture" id="culture">
+                                        <label class="form-check-label" for="culture">Culture & History</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" name="interests" value="adventure" id="adventure">
+                                        <label class="form-check-label" for="adventure">Adventure Sports</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" name="interests" value="beach" id="beach">
+                                        <label class="form-check-label" for="beach">Beach & Water</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" name="interests" value="food" id="food">
+                                        <label class="form-check-label" for="food">Food & Cuisine</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" name="interests" value="nightlife" id="nightlife">
+                                        <label class="form-check-label" for="nightlife">Nightlife</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" name="interests" value="shopping" id="shopping">
+                                        <label class="form-check-label" for="shopping">Shopping</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" name="interests" value="nature" id="nature">
+                                        <label class="form-check-label" for="nature">Nature & Wildlife</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" name="interests" value="photography" id="photography">
+                                        <label class="form-check-label" for="photography">Photography</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" name="interests" value="relaxation" id="relaxation">
+                                        <label class="form-check-label" for="relaxation">Relaxation & Spa</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="special_requirements" class="form-label fw-semibold">
+                                <i class="fas fa-info-circle me-2 text-primary"></i>Special Requirements or Preferences
+                            </label>
+                            <textarea class="form-control" id="special_requirements" name="special_requirements" rows="3" 
+                                      placeholder="Any dietary restrictions, accessibility needs, must-see attractions, or other preferences..."></textarea>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg" id="generate-btn">
+                                <i class="fas fa-magic me-2"></i>Generate My AI Trip Plan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Modal -->
+<div class="modal fade" id="loadingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center p-5">
+                <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <h5 class="mb-2">AI is creating your perfect trip...</h5>
+                <p class="text-muted mb-0">This may take a few moments</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('ai-trip-form').addEventListener('submit', function(e) {
+    // Show loading modal
+    const loadingModal = new bootstrap.Modal(document.getElementById('loadingModal'));
+    loadingModal.show();
+    
+    // Disable submit button
+    const submitBtn = document.getElementById('generate-btn');
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Generating...';
+});
+</script>
+{% endblock %}

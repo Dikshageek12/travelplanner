@@ -1,0 +1,263 @@
+{% extends 'base.html' %}                        <h3 class="fw-bold mb-4">Send Us a Message</h3>
+                        <form id="contact-form">
+                            <div class="row g-3 mb-3"># load static %}
+
+{% block title %}Contact Us - TripGenie{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-4 fw-bold mb-3">Get In Touch</h1>
+                <p class="lead">Ready to plan your next adventure? We're here to help make your travel dreams come true!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Contact Form -->
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-5">
+                        <h3 class="fw-bold mb-4">Send Us a Message</h3>
+                        <form>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="firstName" class="form-label">First Name *</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lastName" class="form-label">Last Name *</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="destination" class="form-label">Interested Destination</label>
+                                <select class="form-select" id="destination">
+                                    <option selected>Select a destination</option>
+                                    <option value="paris">Paris, France</option>
+                                    <option value="tokyo">Tokyo, Japan</option>
+                                    <option value="bali">Bali, Indonesia</option>
+                                    <option value="newyork">New York, USA</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="travelDate" class="form-label">Preferred Travel Date</label>
+                                    <input type="date" class="form-control" id="travelDate">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="budget" class="form-label">Budget Range</label>
+                                    <select class="form-select" id="budget">
+                                        <option selected>Select budget range</option>
+                                        <option value="500-1000">$500 - $1,000</option>
+                                        <option value="1000-1500">$1,000 - $1,500</option>
+                                        <option value="1500-2500">$1,500 - $2,500</option>
+                                        <option value="2500+">$2,500+</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Tell us about your dream trip *</label>
+                                <textarea class="form-control" id="message" rows="5" 
+                                          placeholder="Describe your ideal vacation, special requirements, interests, etc." required></textarea>
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="newsletter">
+                                <label class="form-check-label" for="newsletter">
+                                    Subscribe to our newsletter for travel deals and inspiration
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-paper-plane me-2"></i>Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="col-lg-4">
+                <div class="contact-info">
+                    <!-- Contact Details -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-3">Contact Information</h5>
+                            <div class="contact-item d-flex align-items-center mb-3">
+                                <div class="contact-icon bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">Email</h6>
+                                    <p class="text-muted mb-0">info@travelplanner.com</p>
+                                </div>
+                            </div>
+                            <div class="contact-item d-flex align-items-center mb-3">
+                                <div class="contact-icon bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">Phone</h6>
+                                    <p class="text-muted mb-0">+1 (555) 123-4567</p>
+                                </div>
+                            </div>
+                            <div class="contact-item d-flex align-items-center mb-3">
+                                <div class="contact-icon bg-info text-white rounded-circle d-flex align-items-center justify-content-center me-3">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">Address</h6>
+                                    <p class="text-muted mb-0">123 Travel Street<br>New York, NY 10001</p>
+                                </div>
+                            </div>
+                            <div class="contact-item d-flex align-items-center">
+                                <div class="contact-icon bg-warning text-white rounded-circle d-flex align-items-center justify-content-center me-3">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">Business Hours</h6>
+                                    <p class="text-muted mb-0">Mon-Fri: 9AM-6PM<br>Sat-Sun: 10AM-4PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ -->
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-3">Quick Answers</h5>
+                            <div class="accordion" id="faqAccordion">
+                                <div class="accordion-item border-0 mb-2">
+                                    <h6 class="accordion-header">
+                                        <button class="accordion-button collapsed shadow-none" type="button" 
+                                                data-bs-toggle="collapse" data-bs-target="#faq1">
+                                            How far in advance should I book?
+                                        </button>
+                                    </h6>
+                                    <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            We recommend booking 2-3 months in advance for the best deals and availability.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item border-0 mb-2">
+                                    <h6 class="accordion-header">
+                                        <button class="accordion-button collapsed shadow-none" type="button" 
+                                                data-bs-toggle="collapse" data-bs-target="#faq2">
+                                            Do you offer travel insurance?
+                                        </button>
+                                    </h6>
+                                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Yes, we partner with leading insurance providers to offer comprehensive travel protection.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item border-0">
+                                    <h6 class="accordion-header">
+                                        <button class="accordion-button collapsed shadow-none" type="button" 
+                                                data-bs-toggle="collapse" data-bs-target="#faq3">
+                                            Can I customize my trip?
+                                        </button>
+                                    </h6>
+                                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Absolutely! We specialize in creating personalized travel experiences tailored to your preferences.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h3 class="fw-bold text-center mb-4">Visit Our Office</h3>
+                <div class="map-container bg-white rounded shadow">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.2611284123516!2d-73.98784892346618!3d40.75676703529853!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1699360800000!5m2!1sen!2sus" 
+                            width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Emergency Contact -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h3 class="fw-bold mb-2">Need Immediate Assistance?</h3>
+                <p class="mb-0">Our 24/7 emergency support team is always ready to help during your travels.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="tel:+15551234567" class="btn btn-light btn-lg">
+                    <i class="fas fa-phone me-2"></i>Emergency: +1 (555) 123-4567
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.contact-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+}
+
+.contact-item {
+    transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+    transform: translateX(5px);
+}
+
+.map-container {
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.accordion-button {
+    background-color: #f8f9fa;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: #667eea;
+    color: white;
+}
+
+.accordion-button:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+}
+</style>
+{% endblock %}
