@@ -24,7 +24,7 @@
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/travelplanner.git
+   git clone https://github.com/Dikshageek12/travelplanner.git
    cd travelplanner
    ```
 
@@ -102,7 +102,7 @@ This project is created for educational and portfolio purposes.
 
 ## 👨‍💻 Developer
 
-Built with ❤️ and AI magic by [Your Name]
+Built with ❤️ and AI magic by Dikshageek12
 
 ---
 
